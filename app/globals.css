@@ -1,0 +1,71 @@
+@import "tailwindcss";
+@import "tw-animate-css";
+
+:root {
+  --primary: #9dd8f8;
+  --primary-light: #e6f0ff;
+  --accent: #ff7a00;
+  --text-primary: #0f172a;
+  --text-secondary: #64748b;
+  --bg-soft: #f8fbff;
+ 
+  --gradient-accent: linear-gradient(90deg, #ff7a00 0%, #ff4d4d 100%);
+  --glass-bg: rgba(255, 255, 255, 0.7);
+
+  --radius: 1rem;
+  --shadow-md: 0 8px 20px rgba(0, 0, 0, 0.1);
+}
+
+@theme inline {
+  --color-primary: var(--primary);
+  --color-primary-light: var(--primary-light);
+  --color-accent: var(--accent);
+  --color-text-primary: var(--text-primary);
+  --color-text-secondary: var(--text-secondary);
+  --color-bg-soft: var(--bg-soft);
+
+  --gradient-accent: var(--gradient-accent);
+  --glass-bg: var(--glass-bg);
+
+  --radius-md: var(--radius);
+  --shadow-md: var(--shadow-md);
+}
+
+html,
+body {
+  @apply bg-bg-soft text-text-primary font-sans scroll-smooth;
+  font-family: "Poppins", ui-sans-serif, system-ui, sans-serif;
+}
+
+.btn-primary {
+  @apply bg-primary text-white font-semibold px-6 py-3 rounded-[var(--radius)] shadow-md transition hover:bg-blue-600;
+}
+
+.btn-accent {
+  background: var(--gradient-accent);
+  @apply text-white font-semibold px-6 py-3 rounded-[var(--radius)] shadow-md transition hover:opacity-90;
+}
+
+.card-glass {
+  background: var(--glass-bg);
+  @apply backdrop-blur-xl border border-white/30 rounded-[var(--radius)] shadow-md;
+}
+
+@layer utilities {
+  .bg-vertical-stripes {
+    background-image: repeating-linear-gradient(
+      to right,
+      rgba(255, 255, 255, 0.1) 0px,
+      rgba(255, 255, 255, 0.1) 1px,
+      transparent 1px,
+      transparent 120px
+    );
+  }
+
+  .bg-soft-gradient {
+    background: linear-gradient(to bottom, #e6f0ff 0%, #f8fbff 100%);
+  }
+}
+
+
+
